@@ -1,0 +1,30 @@
+{
+  "bot": "Capista",
+  "atualizadoEm": "2026-01-01T12:00:00Z",
+  "itens": [
+    {
+      "id": "exemplo-aprovar-capa",
+      "tipo": "aprovacao",
+      "urgencia": "alta",
+      "titulo": "Aprovar a capa (EXEMPLO: apague este arquivo)",
+      "bots": [
+        "Capista"
+      ],
+      "acao": {
+        "passos": "Abra a pasta da Capista, veja as três opções e responda qual prefere."
+      },
+      "status": "aberto"
+    },
+    {
+      "id": "exemplo-decidir-titulo",
+      "tipo": "decisao",
+      "urgencia": "media",
+      "titulo": "Escolher entre os dois títulos (EXEMPLO)",
+      "bots": [
+        "Editora-chefe",
+        "Divulgação & Lançamento"
+      ],
+      "status": "aberto"
+    }
+  ]
+}

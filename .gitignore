@@ -1,0 +1,7 @@
+node_modules/
+office.log
+office.err.log
+office.pid
+status/*.json
+equipe/pendencias/_resolvidos.json
+tools/out/

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escritório 3D</title>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-label="Escritório 3D com os bots da equipe"></canvas>
+  <div id="overlay" class="overlay" aria-live="off"></div>
+
+  <div id="loading" class="loading" role="status">
+    <div class="loading-box">
+      <div class="logo"><span class="play" aria-hidden="true"></span>Escritório 3D</div>
+      <p id="loading-text">Abrindo o escritório…</p>
+      <div class="bar"><span id="loading-bar"></span></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="play" aria-hidden="true"></span>Escritório <strong id="brand-name"></strong></div>
+    <span id="demo" class="demo" hidden title="Estados de mentira, só nesta tela; os bots reais não mudam">Modo demonstração</span>
+    <span id="openbot" class="offchip" hidden>OpenBot fechado · equipe de folga</span>
+    <div class="meta">
+      <span id="updated" class="updated">Lendo…</span>
+      <span id="fps" class="muted"></span>
+    </div>
+    <div class="actions">
+      <label class="small fps-label">Limite
+        <select id="fps-cap" aria-label="Limite de quadros por segundo">
+          <option value="15">15 fps (economia)</option><option value="30">30 fps</option><option value="60">60 fps</option><option value="999">Máximo</option>
+        </select>
+      </label>
+      <label class="small"><input type="checkbox" id="quality" /> Qualidade alta</label>
+      <button id="btn-demo" type="button" class="demo-btn" aria-pressed="false" title="Mostra o escritório cheio, com estados de mentira só nesta tela. Os bots reais não mudam.">Simular</button>
+      <button id="btn-pend" type="button" class="pend-btn" aria-expanded="false" aria-controls="pend-panel">
+        Pendências <span id="pend-count" class="badge">…</span><span id="pend-alta" class="badge alta" hidden></span>
+      </button>
+      <button id="btn-list" type="button" aria-expanded="false" aria-controls="list-panel">Lista</button>
+    </div>
+  </header>
+
+  <div id="strip" class="strip" role="alert" hidden></div>
+
+  <aside class="side" aria-label="Resumo da equipe">
+    <section id="inc-card" class="inc-card" hidden>
+      <header><span class="ic" aria-hidden="true">⚠</span><h2 id="inc-title">Incidentes</h2><button type="button" id="inc-go">Ver sala</button></header>
+      <ul id="inc-list"></ul>
+    </section>
+    <h2>Agora</h2>
+    <ul id="summary-list" class="summary-list"></ul>
+    <h2 class="who-h">Quem está onde</h2>
+    <div id="who" class="who"></div>
+    <p class="hint">Clique numa linha para destacar. Clique num nome para ir até o bot. Clique num balão para abrir a pendência.</p>
+  </aside>
+
+
+  <section id="card" class="card" hidden aria-live="polite">
+    <button class="close" type="button" aria-label="Fechar" id="card-close">×</button>
+    <div class="card-head">
+      <span class="dot" id="card-dot"></span>
+      <div>
+        <h3 id="card-name"></h3>
+        <p id="card-title" class="muted"></p>
+      </div>
+    </div>
+    <dl id="card-fields"></dl>
+    <div class="card-folder">
+      <code id="card-folder"></code>
+      <div class="row">
+        <button type="button" id="card-copy">Copiar caminho</button>
+        <button type="button" id="card-open">Abrir pasta</button>
+        <button type="button" id="card-focus">Aproximar</button>
+      </div>
+      <p id="card-msg" class="muted small"></p>
+    </div>
+  </section>
+
+  <section id="list-panel" class="list-panel" hidden aria-label="Lista de bots">
+    <table>
+      <thead><tr><th>Bot</th><th>Departamento</th><th>Status</th><th>Onde está</th><th>Desde</th><th>Fila</th><th>Última atividade</th></tr></thead>
+      <tbody id="list-body"></tbody>
+    </table>
+  </section>
+
+  <section id="pend-panel" class="pend-panel" hidden aria-label="Pendências para você">
+    <header class="pend-head">
+      <div>
+        <h2>Pendências para você</h2>
+        <p id="pend-sub" class="muted small"></p>
+      </div>
+      <div class="row">
+        <button type="button" id="pend-all" class="primary">Conectar todos os logins</button>
+        <label class="small"><input type="checkbox" id="pend-show-done" /> mostrar feitos</label>
+        <button type="button" id="pend-close" aria-label="Fechar pendências">×</button>
+      </div>
+    </header>
+    <p id="pend-how" class="pend-how small">
+      Login só vale no <strong>navegador do OpenBot</strong> (não no Chrome). O botão <strong>Pedir</strong> copia um pedido pronto:
+      cole no chat do bot gerente no OpenBot (Ctrl+V, Enter). Ele abre a página lá e passa o controle para você entrar.
+    </p>
+    <p id="pend-msg" class="pend-msg small" role="status" aria-live="polite"></p>
+    <ul id="pend-warn" class="pend-warn small"></ul>
+    <div id="pend-groups"></div>
+  </section>
+
+  <div id="report" class="report" hidden role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="report-box">
+      <header><h3 id="report-title"></h3><button type="button" id="report-close" aria-label="Fechar relatório">×</button></header>
+      <pre id="report-text"></pre>
+    </div>
+  </div>
+
+  <div class="bottom">
+  <nav id="rooms" class="rooms" aria-label="Salas"></nav>
+  <footer class="legend" aria-hidden="true">
+    <span><i class="lg working"></i>trabalhando · mesa</span>
+    <span><i class="lg queued"></i>na fila · de pé ao lado da mesa</span>
+    <span><i class="lg ready"></i>livre · café, jogos, lounge</span>
+    <span><i class="lg waiting"></i>esperando você · sala de espera</span>
+    <span><i class="lg stuck"></i>sem resposta · Incidentes</span>
+    <span><i class="lg cl"></i>Claude Code</span>
+    <span class="muted">Arraste para mover · roda para zoom · botão direito gira · clique num bot</span>
+  </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

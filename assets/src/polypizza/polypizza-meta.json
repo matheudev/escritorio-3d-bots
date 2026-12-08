@@ -1,0 +1,42 @@
+[
+  {
+    "id": "7GzmqI1M0fC",
+    "title": "Pool Table",
+    "licence": "CC-BY 3.0",
+    "creator": "Evol-Love",
+    "tris": "2734",
+    "glb": "https://static.poly.pizza/9781bd7c-16db-4e2e-8b38-c2af091e4518.glb",
+    "page": "https://poly.pizza/m/7GzmqI1M0fC",
+    "file": "pool-table-7GzmqI1M0fC.glb"
+  },
+  {
+    "id": "PUbHPqqrWZ",
+    "title": "Ping Pong table",
+    "licence": "CC-BY 3.0",
+    "creator": "burunduk",
+    "tris": "496",
+    "glb": "https://static.poly.pizza/fdb65b90-cf76-40f2-ad01-465c060d41c0.glb",
+    "page": "https://poly.pizza/m/PUbHPqqrWZ",
+    "file": "ping-pong-table-PUbHPqqrWZ.glb"
+  },
+  {
+    "id": "3H2QAoXoHnC",
+    "title": "Whiteboard",
+    "licence": "CC-BY 3.0",
+    "creator": "Poly by Google",
+    "tris": "52",
+    "glb": "https://static.poly.pizza/d5272da3-1a7f-4fee-a456-1a8e79816772.glb",
+    "page": "https://poly.pizza/m/3H2QAoXoHnC",
+    "file": "whiteboard-3H2QAoXoHnC.glb"
+  },
+  {
+    "id": "drNqt_5ReeP",
+    "title": "Dartboard",
+    "licence": "CC-BY 3.0",
+    "creator": "Jarlan Perez",
+    "tris": "736",
+    "glb": "https://static.poly.pizza/81ba9efa-f1ce-476e-bd57-8cd03010316f.glb",
+    "page": "https://poly.pizza/m/drNqt_5ReeP",
+    "file": "dartboard-drNqt_5ReeP.glb"
+  }
+]

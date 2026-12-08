@@ -1,0 +1,292 @@
+{
+  "_comment": "EXEMPLO de uma editora: troque pelos bots de verdade (guia em CLAUDE.md). 'id' é o nome do arquivo em status/<id>.json (fonte 'file') ou o agentId do OpenBot (fonte 'openbot'). 'dept' é o id de um departamento. Os departamentos 'diretoria', 'claude' e 'sem-area' têm lugar fixo na planta. 'rows' é a ordem das áreas: a primeira lista é a sala ao lado da sala principal, a segunda é a faixa de baixo, da esquerda para a direita. 'folder' é relativo a 'sharedRoot'.",
+  "section": "Nome da seção no OpenBot (só para a fonte 'openbot')",
+  "sharedRoot": "equipe",
+  "departments": [
+    {
+      "id": "diretoria",
+      "name": "Direção editorial",
+      "aliases": [
+        "Diretoria"
+      ],
+      "hue": 222,
+      "sign": "#2E4C8F",
+      "rug": "#C3CDE6"
+    },
+    {
+      "id": "escrita",
+      "name": "Escrita & Enredo",
+      "hue": 262,
+      "sign": "#6D5BD6",
+      "rug": "#D3CEF2"
+    },
+    {
+      "id": "edicao",
+      "name": "Edição & Revisão",
+      "hue": 192,
+      "sign": "#2A8FA8",
+      "rug": "#BFDDE5"
+    },
+    {
+      "id": "producao",
+      "name": "Capa & Diagramação",
+      "hue": 315,
+      "sign": "#B4579E",
+      "rug": "#E6C6DE"
+    },
+    {
+      "id": "publicacao",
+      "name": "Publicação & Divulgação",
+      "hue": 12,
+      "sign": "#E2735A",
+      "rug": "#F3CBBF"
+    },
+    {
+      "id": "administrativo",
+      "name": "Direitos & Finanças",
+      "hue": 80,
+      "sign": "#7F9A3E",
+      "rug": "#D6E0BE"
+    },
+    {
+      "id": "claude",
+      "name": "Orquestração · Claude Code",
+      "hue": 18,
+      "sign": "#D97757",
+      "rug": "#F3D9CC"
+    },
+    {
+      "id": "sem-area",
+      "name": "Sem área",
+      "hue": 0,
+      "gray": true,
+      "sign": "#6B7280",
+      "rug": "#DDDAD3"
+    }
+  ],
+  "rows": [
+    [
+      "diretoria"
+    ],
+    [
+      "escrita",
+      "edicao",
+      "producao",
+      "publicacao",
+      "administrativo",
+      "sem-area"
+    ]
+  ],
+  "bots": [
+    {
+      "id": "editora-chefe",
+      "name": "Editora-chefe",
+      "title": "Coordena a equipe e o cronograma do livro",
+      "dept": "diretoria",
+      "level": 1,
+      "reportsTo": "Autora",
+      "leader": true,
+      "folder": [
+        "editora-chefe",
+        ""
+      ],
+      "prop": "board"
+    },
+    {
+      "id": "arquiteta-de-enredo",
+      "name": "Arquiteta de Enredo",
+      "title": "Estrutura, arcos e linha do tempo",
+      "dept": "escrita",
+      "level": 2,
+      "reportsTo": "Editora-chefe",
+      "leader": true,
+      "folder": [
+        "arquiteta-de-enredo",
+        ""
+      ],
+      "prop": "roadmap"
+    },
+    {
+      "id": "escritor-de-capitulos",
+      "name": "Escritor de Capítulos",
+      "title": "Rascunha os capítulos a partir do roteiro",
+      "dept": "escrita",
+      "level": 3,
+      "reportsTo": "Arquiteta de Enredo",
+      "leader": false,
+      "folder": [
+        "escritor-de-capitulos",
+        ""
+      ],
+      "prop": "code"
+    },
+    {
+      "id": "personagens-e-mundo",
+      "name": "Personagens & Mundo",
+      "title": "Fichas de personagens e do cenário",
+      "dept": "escrita",
+      "level": 3,
+      "reportsTo": "Arquiteta de Enredo",
+      "leader": false,
+      "folder": [
+        "personagens-e-mundo",
+        ""
+      ],
+      "prop": "palette"
+    },
+    {
+      "id": "pesquisadora",
+      "name": "Pesquisadora",
+      "title": "Fatos, época e referências",
+      "dept": "escrita",
+      "level": 3,
+      "reportsTo": "Arquiteta de Enredo",
+      "leader": false,
+      "folder": [
+        "pesquisadora",
+        ""
+      ],
+      "prop": "magnifier"
+    },
+    {
+      "id": "editora-de-texto",
+      "name": "Editora de Texto",
+      "title": "Ritmo, clareza e continuidade",
+      "dept": "edicao",
+      "level": 2,
+      "reportsTo": "Editora-chefe",
+      "leader": true,
+      "folder": [
+        "editora-de-texto",
+        ""
+      ],
+      "prop": "checklist"
+    },
+    {
+      "id": "revisora",
+      "name": "Revisora",
+      "title": "Ortografia, gramática e padronização",
+      "dept": "edicao",
+      "level": 3,
+      "reportsTo": "Editora de Texto",
+      "leader": false,
+      "folder": [
+        "revisora",
+        ""
+      ],
+      "prop": "magnifier"
+    },
+    {
+      "id": "leitor-critico",
+      "name": "Leitor Crítico",
+      "title": "Lê como leitor e aponta o que não funciona",
+      "dept": "edicao",
+      "level": 3,
+      "reportsTo": "Editora de Texto",
+      "leader": false,
+      "folder": [
+        "leitor-critico",
+        ""
+      ],
+      "prop": "checklist"
+    },
+    {
+      "id": "capista",
+      "name": "Capista",
+      "title": "Capa, contracapa e orelhas",
+      "dept": "producao",
+      "level": 2,
+      "reportsTo": "Editora-chefe",
+      "leader": true,
+      "folder": [
+        "capista",
+        ""
+      ],
+      "prop": "palette"
+    },
+    {
+      "id": "diagramador",
+      "name": "Diagramador",
+      "title": "Miolo para impressão e e-book",
+      "dept": "producao",
+      "level": 3,
+      "reportsTo": "Capista",
+      "leader": false,
+      "folder": [
+        "diagramador",
+        ""
+      ],
+      "prop": "code"
+    },
+    {
+      "id": "publicacao",
+      "name": "Publicação",
+      "title": "Lojas, formatos, preço e metadados",
+      "dept": "publicacao",
+      "level": 2,
+      "reportsTo": "Editora-chefe",
+      "leader": true,
+      "folder": [
+        "publicacao",
+        ""
+      ],
+      "prop": "roadmap"
+    },
+    {
+      "id": "divulgacao",
+      "name": "Divulgação & Lançamento",
+      "title": "Sinopse, release e plano de lançamento",
+      "dept": "publicacao",
+      "level": 3,
+      "reportsTo": "Publicação",
+      "leader": false,
+      "folder": [
+        "divulgacao",
+        ""
+      ],
+      "prop": "megaphone"
+    },
+    {
+      "id": "redes-sociais",
+      "name": "Redes Sociais",
+      "title": "Posts e conversa com leitores",
+      "dept": "publicacao",
+      "level": 3,
+      "reportsTo": "Publicação",
+      "leader": false,
+      "folder": [
+        "redes-sociais",
+        ""
+      ],
+      "prop": "social"
+    },
+    {
+      "id": "direitos-e-isbn",
+      "name": "Direitos & ISBN",
+      "title": "Registro, ISBN, ficha catalográfica e contratos",
+      "dept": "administrativo",
+      "level": 2,
+      "reportsTo": "Editora-chefe",
+      "leader": true,
+      "folder": [
+        "direitos-e-isbn",
+        ""
+      ],
+      "prop": "scale"
+    },
+    {
+      "id": "financeiro",
+      "name": "Financeiro",
+      "title": "Custos, orçamento e royalties",
+      "dept": "administrativo",
+      "level": 3,
+      "reportsTo": "Direitos & ISBN",
+      "leader": false,
+      "folder": [
+        "financeiro",
+        ""
+      ],
+      "prop": "calculator"
+    }
+  ]
+}

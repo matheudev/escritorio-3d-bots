@@ -1,0 +1,27 @@
+{
+  "port": 4317,
+  "source": "file",
+  "statusDir": "status",
+  "stuckMinutes": 20,
+  "refreshSeconds": 12,
+  "fps": 60,
+  "waitingRoomMaxIdle": 6,
+  "brand": {
+    "name": "Editora Exemplo",
+    "ceoTitle": "Autora",
+    "ceoName": "Seu Nome",
+    "managerName": "Editora-chefe"
+  },
+  "labels": {
+    "diretoria": "Direção editorial"
+  },
+  "claude": {
+    "enabled": false,
+    "projects": [],
+    "folder": "",
+    "sessionHours": 10,
+    "waitingMinutes": 90,
+    "subagentMinutes": 8,
+    "maxSessions": 2
+  }
+}
